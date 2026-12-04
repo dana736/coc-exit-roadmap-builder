@@ -1,0 +1,16 @@
+# Cash Out Challenge — Exit Roadmap Builder
+
+Standalone project. Do not overwrite the existing KPI Builder repository.
+
+## Deploy
+1. Unzip the project and commit all root contents to a new private GitHub repository. Connect that repository to a new Netlify site (Node 20 or newer, publish `public`, functions `netlify/functions`, no build command needed).
+2. In Netlify environment variables configure `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` for the actual new Netlify hostname. Optional: `OPENAI_API_KEY`, `OPENAI_MODEL` (default `gpt-4.1-mini`), `DAILY_PER_IP_LIMIT` (default 3), `DAILY_GLOBAL_LIMIT` (default 200). Redeploy after setting variables. Never commit keys. Netlify installs the dependency declared in package.json.
+3. Open the deployed URL, complete verification and download the DOCX. Use `kajabi-embed.html` with the actual site URL in your paid lesson; adjust height as needed or use the new-tab fallback. The independent Netlify URL remains publicly reachable. Turnstile is bot protection, not paid-member authentication.
+
+## Output
+Editable Word document with private minimums, target deal allocation, cash bridge, deferred-payment terms, asset perimeter, transition plan, operating math, buyer screening and offer comparison, and a timed execution roadmap. The document is a confidential seller working document; redact private limits before sharing. Calculations are deterministic and remain available without OpenAI. Optional AI receives selected business context only, and its advice is labeled and falls back gracefully if unavailable. All amounts are USD. Profit/earnings targets assume the target purchase price is comparable with the chosen multiple basis; confirm enterprise/equity/partial-sale adjustments separately. Net cash is unknown unless all closing deductions are supplied. Acquisition contribution excludes other costs. No valuation or transaction guarantees.
+
+## Verification
+`npm install` then `npm test` (Node 20+). The tests run with Node built-ins and cover appointment math, ecommerce, SaaS, split payment structures, validation, DOCX generation and optional AI fallback. Sample: $7.5M target / 6x / 40% margin = $1.25M annual earnings and $3.125M annual revenue. At $2,500 per sale, 10% booking, 75% show, 50% close and $15 CPL, annual sales = 1,250; ad spend = $500,000; CAC = $400. Set 80% cash and 20% holdback to test conditional fields; gross closing cash = $6M. Complete all closing deductions (zero if known none) to calculate net cash.
+
+Local tests and document rendering do not prove live Netlify deployment, Cloudflare verification, OpenAI or Kajabi embed compatibility. Check actual deployment and logs. If Cloudflare fails inside Kajabi, use the direct site link to complete verification, and check authorized hostnames/content blockers. Do not disable server verification to fix an iframe issue. The API rate limits use non-atomic Netlify Blobs counters; they are best effort, not hard spend caps. Generated documents are returned directly without persistent storage. Counters store hashed IP identifiers and daily totals. Avoid personal identifiers, account numbers and confidential customer records. Use stronger authentication if access must be restricted to verified paying members.
